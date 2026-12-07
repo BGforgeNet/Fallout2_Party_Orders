@@ -19,8 +19,7 @@ git-clone-dir https://github.com/sfall-team/sfall.git sfall artifacts/scripting/
 cd ..
 
 # The dependency headers include each other by relative path ("../sfall/sfall.h"), which POSIX resolves
-# through a symlink into the clone tree instead of lexically. So these have to be real sibling
-# directories - symlinks only ever worked because wine normalized ".." the Windows way.
+# through a symlink into the clone tree instead of lexically. So these have to be real sibling directories.
 rm -rf "$headers_dir/rp" "$headers_dir/sfall" "$headers_dir/fo2tweaks"
 cp -r external/rp/scripts_src/headers "$headers_dir/rp"
 cp -r external/sfall/artifacts/scripting/headers "$headers_dir/sfall"

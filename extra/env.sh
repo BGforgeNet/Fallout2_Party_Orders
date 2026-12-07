@@ -11,22 +11,23 @@ export MOD_NAME=party_orders
 
 SSLC_VERSION="2026-09-17-13-26-18"
 export SSLC_URL="https://github.com/sfall-team/sslc/releases/download/${SSLC_VERSION}/sslc-linux"
-export COMPILE="$BIN_DIR/sslc"
+# Versioned names, so a version bump never runs a stale download.
+export COMPILE="$BIN_DIR/sslc-$SSLC_VERSION"
 
-DAT3_VERSION="v0.11.1"
+DAT3_VERSION="v0.11.5"
 export DAT3_URL="https://github.com/BGforgeNet/dat3/releases/download/${DAT3_VERSION}/dat3"
-export DAT3="$BIN_DIR/dat3"
+export DAT3="$BIN_DIR/dat3-$DAT3_VERSION"
 # zlib level for every .dat: 6 packs in under half the time of 9, for archives about 1% larger.
 export DAT3_LEVEL=6
 
-SFALL_VERSION="4.5.1"
+SFALL_VERSION=${SFALL_VERSION:-4.5.2}
 export SFALL_URL="https://sourceforge.net/projects/sfall/files/sfall/sfall_${SFALL_VERSION}.7z/download"
 # Release archives, fetched only when missing; CI caches this directory.
 export DOWNLOADS_DIR="$EXTRA_DIR/downloads"
 export SFALL_7Z="$DOWNLOADS_DIR/sfall_$SFALL_VERSION.7z"
 
 # Header sources fetched by buildall.sh, each pinned to a commit or tag so a build is reproducible.
-export RP_HEADERS_REF="8cfc4a09de10338fafcb8c2c987e23239f3d5c82"
+export RP_HEADERS_REF="dcc72ab62311c2b0f73ea3f2d8389a0a89b26930"
 export FO2TWEAKS_HEADERS_REF="6c9172a0ac566f4972700803835630c2ed2ff810"
 export SFALL_HEADERS_REF="v${SFALL_VERSION}"
 

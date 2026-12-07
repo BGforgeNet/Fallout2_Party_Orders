@@ -2,28 +2,21 @@
 
 set -xeu -o pipefail
 
-# shellcheck disable=SC2154  # from env.sh
-mkdir -p "$BIN_DIR"
+# Download once, through a temporary name, so an interrupted download is never taken for a complete one.
+function fetch() {
+    local url="$1"
+    local path="$2"
+    if [[ ! -f "$path" ]]; then
+        mkdir -p "$(dirname "$path")"
+        wget -nv -O "$path.part" "$url"
+        mv "$path.part" "$path"
+    fi
+}
 
-# sslc compiler
 # shellcheck disable=SC2154  # from env.sh
-if [[ ! -f "$COMPILE" ]]; then
-    wget -q "$SSLC_URL" -O "$COMPILE"
-    chmod +x "$COMPILE"
-fi
-
-# dat3 packer
+fetch "$SSLC_URL" "$COMPILE"
 # shellcheck disable=SC2154  # from env.sh
-if [[ ! -f "$DAT3" ]]; then
-    wget -q "$DAT3_URL" -O "$DAT3"
-    chmod +x "$DAT3"
-fi
-
-# sfall
+fetch "$DAT3_URL" "$DAT3"
+chmod +x "$COMPILE" "$DAT3"
 # shellcheck disable=SC2154  # from env.sh
-if [[ ! -f "$SFALL_7Z" ]]; then
-    mkdir -p "$DOWNLOADS_DIR"
-    # Through a temporary name, so an interrupted download is never taken for a complete one.
-    wget -nv "$SFALL_URL" -O "$SFALL_7Z.part"
-    mv "$SFALL_7Z.part" "$SFALL_7Z"
-fi
+fetch "$SFALL_URL" "$SFALL_7Z"

@@ -5,16 +5,16 @@ on:
   pull_request:
 
 env:
-  SFALL_VERSION: 4.5.1 # as in extra/env.sh
+  SFALL_VERSION: 4.5.2
+  MOD_NAME: party_orders # as in extra/env.sh
 
 jobs:
   build:
     if: github.actor != 'bgforge-hive' && github.actor != 'github-actions[bot]'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: ShellCheck
         uses: ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38 # 2.0.0
@@ -30,29 +30,23 @@ jobs:
           key: downloads-sfall-${{ env.SFALL_VERSION }}
 
       - name: Build and package
-        run: |
-          set -xeu -o pipefail
-          . extra/env.sh
-          ./extra/prepare.sh
-          set -xeu -o pipefail
-          ./extra/buildall.sh
-          ./extra/package.sh
+        run: ./extra/full.sh
 
       - name: Upload artifacts - main zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: "!startsWith(github.ref, 'refs/tags/')"
         with:
           compression-level: 0 # the zip is compressed already
-          name: party_orders.zip
-          path: party_orders*.zip
+          name: ${{ env.MOD_NAME }}.zip
+          path: ${{ env.MOD_NAME }}*.zip
           if-no-files-found: error
 
       - name: Release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: |
-            party_orders*.zip
+            ${{ env.MOD_NAME }}*.zip
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
