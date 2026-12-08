@@ -21,9 +21,9 @@ cd ..
 # The dependency headers include each other by relative path ("../sfall/sfall.h"), which POSIX resolves
 # through a symlink into the clone tree instead of lexically. So these have to be real sibling directories.
 rm -rf "$headers_dir/rp" "$headers_dir/sfall" "$headers_dir/fo2tweaks"
-cp -r external/rp/scripts_src/headers "$headers_dir/rp"
-cp -r external/sfall/artifacts/scripting/headers "$headers_dir/sfall"
-cp -r external/fo2tweaks/source/headers/fo2tweaks "$headers_dir/fo2tweaks"
+cp -R external/rp/scripts_src/headers "$headers_dir/rp"
+cp -R external/sfall/artifacts/scripting/headers "$headers_dir/sfall"
+cp -R external/fo2tweaks/source/headers/fo2tweaks "$headers_dir/fo2tweaks"
 
 cd "$src"
 # shellcheck disable=SC2154  # from env.sh
